@@ -10,13 +10,10 @@ can't answer become the most valuable section of the document.
 > are synthetic. Nothing here describes a real product or a real payment integration.
 > The architecture it stands in for is documented [below](#the-architecture-this-stands-in-for).
 
-<!--
-SCREENSHOTS — drop 2 images in docs/ and uncomment:
-  1. the interrogation screen, one question in large type with "Why I am asking" expanded
-  2. the top of the generated spec, showing the three open decisions with their owners
-![Interrogation](docs/interrogation.png)
-![Open decisions](docs/open-decisions.png)
--->
+<img width="1918" height="909" alt="image" src="https://github.com/user-attachments/assets/d0d93510-a8fb-4c3f-97cb-e2084ea707a0" />
+
+<img width="1899" height="905" alt="image" src="https://github.com/user-attachments/assets/eda0501e-bcad-47d4-bbd1-c93cda781618" />
+
 
 ## The idea
 
