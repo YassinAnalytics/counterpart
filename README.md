@@ -8,6 +8,15 @@ can't answer become the most valuable section of the document.
 
 > ⚠️ This is a **front-end demo**. The company ("Verso"), the feature request and the generated spec
 > are synthetic. Nothing here describes a real product or a real payment integration.
+> The architecture it stands in for is documented [below](#the-architecture-this-stands-in-for).
+
+<!--
+SCREENSHOTS — drop 2 images in docs/ and uncomment:
+  1. the interrogation screen, one question in large type with "Why I am asking" expanded
+  2. the top of the generated spec, showing the three open decisions with their owners
+![Interrogation](docs/interrogation.png)
+![Open decisions](docs/open-decisions.png)
+-->
 
 ## The idea
 
@@ -64,3 +73,38 @@ Then open http://localhost:5178.
 ## Stack
 
 Vite · React · TypeScript · Tailwind CSS · lucide-react. No backend, no API keys, no tracking.
+
+## The architecture this stands in for
+
+This one is unusually small behind the interface, and that is the interesting part. Most of what
+makes it work is product logic, not model capability.
+
+**Feature classification.** The one-line request is classified into a feature family — payment,
+permissions, AI feature, migration, offline/sync — because a payment feature and a permissions change
+fail in completely different places. Everything downstream depends on getting this right, and it is
+the only step where being wrong is expensive.
+
+**Question selection.** Each family carries a curated bank of question templates with their
+rationales. The model adapts the wording to the specific request; it does not invent the question
+set. That constraint is deliberate: a freely generated question list regresses to *"have you
+considered edge cases?"* within three tries.
+
+**The interrogation loop.** No model call is needed to handle an answer. Storing it, classifying it
+as decided, partial or unknown, and deciding what that blocks is ordinary application logic. The
+eight-question ceiling is a product rule, not a token limit.
+
+**Spec generation.** One call, taking the full question-and-answer transcript, under a hard
+instruction: **never fill an unanswered question with a plausible default**. Unknowns become numbered
+open decisions with owners; any user story depending on one is marked blocked.
+
+**Push to Jira.** REST API, stories as issues, open decisions created as blockers rather than as
+prose in a description field.
+
+### What would actually be hard
+
+- **Curating the question banks.** They are the product. A bank that is not maintained by someone who
+  has shipped that kind of feature produces exactly the generic spec the tool exists to prevent.
+- **Stopping the model from being helpful.** Its default behaviour is to fill gaps with fluent prose.
+  Every guardrail here exists to prevent that one instinct.
+- **Tone.** Nobody enjoys being interrogated by software. A PM who feels caught out starts guessing,
+  and a guess is worse than an open decision because a guess looks answered.
